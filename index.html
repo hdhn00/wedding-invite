@@ -732,8 +732,21 @@
     color:var(--cream);font:500 .88rem/1.2 var(--sans);cursor:pointer}
   .env-thanks:not([hidden])+.ucapan-block{margin-top:4rem}
 
+  /* ==================== GENTLE MOTION ====================
+     slow breeze on the flowers, and a soft entrance once the card is opened */
+  .arch-fl-top,.a-top,.fl-bot{animation:sway 9s ease-in-out infinite alternate}
+  .arch-fl-top{--sway:1.4deg}
+  .a-top{--sway:1.2deg;animation-duration:11s}
+  .fl-bot{--sway:1.8deg;animation-duration:8s;transform-origin:85% 95%}
+  @keyframes sway{from{rotate:calc(var(--sway)*-1)}to{rotate:var(--sway)}}
+  .hero::before{transform-origin:50% 0;animation:breathe 12s ease-in-out infinite alternate}
+  @keyframes breathe{from{transform:none}to{transform:scale(1.018)}}
+  body.opened .in-hero{animation:heroIn 1.4s var(--ease) calc(var(--d,0ms)*1.6 + .35s) both}
+  @keyframes heroIn{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+    *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+    .arch-fl-top,.a-top,.fl-bot,.hero::before,.the-day svg,.reveal,body.opened .in-hero{animation:none!important}
     .reveal{opacity:1;transform:none;filter:none}
   }
 </style>
@@ -1320,6 +1333,7 @@ const CONTACTS=[
   $('barMusic').addEventListener('click',()=>music.click());
   new MutationObserver(()=>$('barMusic').setAttribute('aria-pressed',music.getAttribute('aria-pressed')))
     .observe(music,{attributes:true,attributeFilter:['aria-pressed']});
+  $('openBtn').addEventListener('click',()=>document.body.classList.add('opened'));
   /* envelope closes only when the server has really saved the reply (apiOK stays true) */
   const env=$('envelope'), thanks=$('envThanks'), note=$('formNote');
   new MutationObserver(()=>{

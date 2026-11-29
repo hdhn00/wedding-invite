@@ -472,6 +472,19 @@
   .date-grid .mid span{font-size:.78rem;font-weight:500;letter-spacing:.24em;text-indent:.24em;color:var(--cream-70)}
   .date-grid .mid .month{margin-bottom:.75rem}
   .date-grid .mid .year{margin-top:.2rem}
+  /* English words are longer: equal side columns, so both gaps to the lines match */
+  .hero .date-grid{width:100%;max-width:25rem;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .hero .date-grid .side{text-align:center;white-space:nowrap;letter-spacing:.01em;font-size:max(1rem,calc(var(--u)*4.9))}
+  .hero .date-grid .mid{padding:0 calc(var(--u)*4.5)}
+  .hero .jawi{margin-bottom:.55rem}
+  /* one gap (--g) between every block on the cover */
+  .hero{--g:clamp(.9rem,3.4svh,2.1rem)}
+  .hero .crest{margin:0}
+  .hero .names-wrap{margin:calc(var(--g) + var(--u)*8) 0 calc(var(--g) + var(--u)*8)}
+  .hero .invite-line{margin:0}
+  .hero .date-grid{margin:var(--g) 0}
+  .hero .venue-rule{margin:0 auto var(--g)}
+  .hero .walimah{letter-spacing:.18em;text-indent:.18em}
   .venue-rule{margin:0 auto 1rem}
   .venue{font-size:calc(var(--u)*4.5);letter-spacing:.14em;text-indent:.14em;line-height:1.5;margin:0;text-wrap:balance}
 
@@ -732,8 +745,21 @@
     color:var(--cream);font:500 .88rem/1.2 var(--sans);cursor:pointer}
   .env-thanks:not([hidden])+.ucapan-block{margin-top:4rem}
 
+  /* ==================== GENTLE MOTION ====================
+     slow breeze on the flowers, and a soft entrance once the card is opened */
+  .arch-fl-top,.a-top,.fl-bot{animation:sway 9s ease-in-out infinite alternate}
+  .arch-fl-top{--sway:1.4deg}
+  .a-top{--sway:1.2deg;animation-duration:11s}
+  .fl-bot{--sway:1.8deg;animation-duration:8s;transform-origin:85% 95%}
+  @keyframes sway{from{rotate:calc(var(--sway)*-1)}to{rotate:var(--sway)}}
+  .hero::before{transform-origin:50% 0;animation:breathe 12s ease-in-out infinite alternate}
+  @keyframes breathe{from{transform:none}to{transform:scale(1.018)}}
+  body.opened .in-hero{animation:heroIn 1.4s var(--ease) calc(var(--d,0ms)*1.6 + .35s) both}
+  @keyframes heroIn{from{opacity:0;transform:translateY(16px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+    *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+    .arch-fl-top,.a-top,.fl-bot,.hero::before,.the-day svg,.reveal,body.opened .in-hero{animation:none!important}
     .reveal{opacity:1;transform:none;filter:none}
   }
 </style>
@@ -793,7 +819,7 @@
         <b>24</b>
         <span class="year">2027</span>
       </div>
-      <div class="side">11 AM</div>
+      <div class="side">11:00 AM</div>
     </div>
 
     <div class="venue-rule reveal in-hero" style="--d:600ms"></div>
@@ -1320,6 +1346,7 @@ const CONTACTS=[
   $('barMusic').addEventListener('click',()=>music.click());
   new MutationObserver(()=>$('barMusic').setAttribute('aria-pressed',music.getAttribute('aria-pressed')))
     .observe(music,{attributes:true,attributeFilter:['aria-pressed']});
+  $('openBtn').addEventListener('click',()=>document.body.classList.add('opened'));
   /* envelope closes only when the server has really saved the reply (apiOK stays true) */
   const env=$('envelope'), thanks=$('envThanks'), note=$('formNote');
   new MutationObserver(()=>{
