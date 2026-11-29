@@ -34,7 +34,7 @@ export async function onRequestPost({ request, env }) {
   const n = String(body.n || "").trim().slice(0, 80);
   const m = String(body.m || "").trim().slice(0, 500);
   const a = body.a === "no" ? "no" : "yes";
-  const p = a === "yes" ? Math.min(3, Math.max(1, parseInt(body.p) || 1)) : 0;
+  const p = a === "yes" ? Math.min(6, Math.max(1, parseInt(body.p) || 1)) : 0;
   if (!n) return json({ error: "name required" }, 400);
 
   const entry = { n, m, a, p, t: Date.now() };

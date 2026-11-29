@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Walimatul Urus//MS
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:walimatulurus-20270424@hadirahhassan.pages.dev
+DTSTAMP:20261129T000000Z
+DTSTART:20270424T030000Z
+DTEND:20270424T080000Z
+SUMMARY:Walimatul Urus Hadirah & Hassan
+LOCATION:Masjid Prima Saujana\, No 1\, Jalan Prima Saujana 2/1\, Taman Pr
+ ima Saujana\, 43000 Kajang\, Selangor
+DESCRIPTION:Jemputan: https://hadirahhassan.pages.dev
+END:VEVENT
+END:VCALENDAR
