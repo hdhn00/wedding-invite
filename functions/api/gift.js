@@ -33,7 +33,7 @@ export async function onRequestGet({ env }) {
   return json({ taken });
 }
 
-// POST /api/gift  body: { id, item, n } → { ok } or 409 if already reserved
+// POST /api/gift  body: { id, item } → { ok } or 409 if already reserved (no guest name needed)
 export async function onRequestPost({ request, env }) {
   if (!env.RSVP_KV) return json({ error: "RSVP_KV binding missing" }, 500);
   const body = await request.json().catch(() => null);
@@ -41,13 +41,11 @@ export async function onRequestPost({ request, env }) {
 
   const id = String(body.id || "").trim();
   const item = String(body.item || id).trim().slice(0, 120);
-  const n = String(body.n || "").trim().slice(0, 80);
   if (!ID.test(id)) return json({ error: "invalid id" }, 400);
-  if (!n) return json({ error: "name required" }, 400);
 
   const key = `gift:${id}`;
   if (await env.RSVP_KV.get(key)) return json({ error: "taken" }, 409);
-  await env.RSVP_KV.put(key, JSON.stringify({ item, n, t: Date.now() }));
+  await env.RSVP_KV.put(key, JSON.stringify({ item, t: Date.now() }));
 
   // Telegram (same settings as the RSVP notifications)
   if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
@@ -60,7 +58,7 @@ export async function onRequestPost({ request, env }) {
         body: JSON.stringify({
           chat_id: String(env.TELEGRAM_CHAT_ID).trim(),
           parse_mode: "HTML",
-          text: `<b>🎁 Hadiah Ditempah</b>\n\n👤 <b>${esc(n)}</b>\n🛍️ ${esc(item)}`,
+          text: `<b>🎁 Hadiah Ditempah</b>\n\n🛍️ ${esc(item)}`,
         }),
       });
     } catch (e) { /* never block the reservation on a notification */ }
