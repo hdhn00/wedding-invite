@@ -13,15 +13,23 @@ const HEADERS = {
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: HEADERS });
 
+// Which invitation the guest used: ?s=en (English page) or ?s=ms (Malay page).
+// RSVPs without a site count as "ms".
+const siteOf = (v) => (v === "en" ? "en" : "ms");
+const SITE_LABEL = { ms: "BM", en: "EN (Pakistan)" };
+
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: HEADERS });
 }
 
-// GET /api/rsvp → { entries: [...] }  (single cheap KV read)
-export async function onRequestGet({ env }) {
+// GET /api/rsvp?s=en → { entries: [...] } for that site only (single cheap KV read)
+// GET /api/rsvp?s=all → every RSVP from both sites
+export async function onRequestGet({ request, env }) {
   if (!env.RSVP_KV) return json({ error: "RSVP_KV binding missing" }, 500);
+  const q = new URL(request.url).searchParams.get("s");
   const all = await env.RSVP_KV.get("all");
-  return json({ entries: all ? JSON.parse(all) : [] });
+  const list = all ? JSON.parse(all) : [];
+  return json({ entries: q === "all" ? list : list.filter((e) => siteOf(e.s) === siteOf(q)) });
 }
 
 // POST /api/rsvp  body: { n, m, a }  → { ok, entries }
@@ -37,7 +45,8 @@ export async function onRequestPost({ request, env }) {
   const p = a === "yes" ? Math.min(6, Math.max(1, parseInt(body.p) || 1)) : 0;
   if (!n) return json({ error: "name required" }, 400);
 
-  const entry = { n, m, a, p, t: Date.now() };
+  const s = siteOf(new URL(request.url).searchParams.get("s") || body.s);
+  const entry = { n, m, a, p, s, t: Date.now() };
 
   // Each submission gets its own key — concurrent guests can never
   // overwrite each other (no read-modify-write race).
@@ -62,15 +71,23 @@ export async function onRequestPost({ request, env }) {
   entries.sort((x, y) => y.t - x.t);
   await env.RSVP_KV.put("all", JSON.stringify(entries.slice(0, 2000)));
 
+  // Each site only sees its own RSVPs (counts and wishes wall).
+  const siteEntries = entries.filter((e) => siteOf(e.s) === s);
+
   // ---- Optional instant notifications (set the env vars to activate) ----
-  const total = entries.length;
-  const hadirPax = entries.reduce((s, e) => s + (e.a === "yes" ? e.p || 1 : 0), 0);
-  const tidak = entries.filter((e) => e.a === "no").length;
+  const tally = (list) => {
+    const hadirPax = list.reduce((sum, e) => sum + (e.a === "yes" ? e.p || 1 : 0), 0);
+    const tidak = list.filter((e) => e.a === "no").length;
+    return `${list.length} RSVP · ${hadirPax} pax hadir · ${tidak} tidak hadir`;
+  };
+  const other = s === "en" ? "ms" : "en";
   const summary =
-    `RSVP baru: ${entry.n}\n` +
+    `RSVP baru [${SITE_LABEL[s]}]: ${entry.n}\n` +
     `Kehadiran: ${entry.a === "yes" ? `Hadir (${entry.p} pax)` : "Tidak Hadir"}\n` +
     (entry.m ? `Ucapan: ${entry.m}\n` : "") +
-    `\nJumlah setakat ini: ${total} RSVP · ${hadirPax} pax hadir · ${tidak} tidak hadir`;
+    `\n${SITE_LABEL[s]}: ${tally(siteEntries)}` +
+    `\n${SITE_LABEL[other]}: ${tally(entries.filter((e) => siteOf(e.s) === other))}` +
+    `\nJumlah semua: ${tally(entries)}`;
 
   // Telegram: create a bot with @BotFather, then bind TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
   // `tg` reports what happened (never the token) so problems are visible in the response.
@@ -103,12 +120,12 @@ export async function onRequestPost({ request, env }) {
         body: JSON.stringify({
           from: "RSVP <onboarding@resend.dev>",
           to: [env.NOTIFY_EMAIL],
-          subject: `RSVP baru: ${entry.n} (${entry.a === "yes" ? "Hadir" : "Tidak Hadir"})`,
+          subject: `RSVP baru [${SITE_LABEL[s]}]: ${entry.n} (${entry.a === "yes" ? "Hadir" : "Tidak Hadir"})`,
           text: summary,
         }),
       });
     } catch (e) { /* never block the RSVP on a notification */ }
   }
 
-  return json({ ok: true, entries, tg });
+  return json({ ok: true, entries: siteEntries, tg });
 }
