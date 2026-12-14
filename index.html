@@ -1078,7 +1078,7 @@ form.addEventListener('submit',e=>{
 /* ---------- papan ucapan + RSVP totals (shared storage w/ fallback) ---------- */
 let entries=[]; // {n,m,a,t}
 let apiOK=false, mineTime=null;
-const API='/api/rsvp';
+const API='/api/rsvp?s=ms';
 async function apiGet(){
   const r=await fetch(API,{cache:'no-store'});
   if(!r.ok)throw new Error('api '+r.status);
