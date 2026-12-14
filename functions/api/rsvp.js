@@ -17,6 +17,7 @@ const json = (obj, status = 200) =>
 // RSVPs without a site count as "ms".
 const siteOf = (v) => (v === "en" ? "en" : "ms");
 const SITE_LABEL = { ms: "BM", en: "EN (Pakistan)" };
+const SITE_FLAG = { ms: "🇲🇾", en: "🇵🇰" };
 
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: HEADERS });
@@ -81,6 +82,22 @@ export async function onRequestPost({ request, env }) {
     return `${list.length} RSVP · ${hadirPax} pax hadir · ${tidak} tidak hadir`;
   };
   const other = s === "en" ? "ms" : "en";
+  const ofSite = (k) => entries.filter((e) => siteOf(e.s) === k);
+
+  // Telegram message: bold header, guest details, then one line of totals per side.
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const line = (icon, label, list) => `${icon} <b>${label}:</b> ${tally(list)}`;
+  const tgText =
+    `<b>💌 RSVP Baru · ${SITE_FLAG[s]} ${SITE_LABEL[s]}</b>\n\n` +
+    `👤 <b>${esc(entry.n)}</b>\n` +
+    (entry.a === "yes" ? `✅ Hadir · ${entry.p} pax` : `❌ Tidak Hadir`) + `\n` +
+    (entry.m ? `💬 <i>${esc(entry.m)}</i>\n` : "") +
+    `\n<b>📊 Jumlah Setakat Ini</b>\n` +
+    `${line(SITE_FLAG.ms, "BM", ofSite("ms"))}\n` +
+    `${line(SITE_FLAG.en, "EN", ofSite("en"))}\n` +
+    `${line("🎉", "Semua", entries)}`;
+
+  // Plain-text version for email.
   const summary =
     `RSVP baru [${SITE_LABEL[s]}]: ${entry.n}\n` +
     `Kehadiran: ${entry.a === "yes" ? `Hadir (${entry.p} pax)` : "Tidak Hadir"}\n` +
@@ -99,7 +116,7 @@ export async function onRequestPost({ request, env }) {
       const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text: summary }),
+        body: JSON.stringify({ chat_id: chatId, text: tgText, parse_mode: "HTML" }),
       });
       const j = await r.json().catch(() => ({}));
       tg.status = r.status;
