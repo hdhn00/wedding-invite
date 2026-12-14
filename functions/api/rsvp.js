@@ -50,11 +50,14 @@ export async function onRequestPost({ request, env }) {
   do {
     const page = await env.RSVP_KV.list({ prefix: "entry:", cursor });
     for (const k of page.keys) {
+      if (k.name === key) continue; // added below, so it is never missing or doubled
       const v = await env.RSVP_KV.get(k.name);
       if (v) entries.push(JSON.parse(v));
     }
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
+  // KV listing can lag a few seconds behind a write, so add this RSVP ourselves.
+  entries.push(entry);
 
   entries.sort((x, y) => y.t - x.t);
   await env.RSVP_KV.put("all", JSON.stringify(entries.slice(0, 2000)));
