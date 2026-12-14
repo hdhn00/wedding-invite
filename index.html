@@ -706,12 +706,8 @@
   .gift .taken{display:inline-flex;align-items:center;gap:.45rem;font:600 .72rem/1.4 var(--sans);letter-spacing:.16em;
     text-transform:uppercase;color:var(--cream-70)}
   .gift .taken svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .gift.is-taken .pic{opacity:.45}
-  .gift form{display:flex;flex-direction:column;gap:.5rem}
-  .gift form input[type=text]{padding:.75rem .9rem;font-size:1rem}
-  .gift form .pair{display:flex;gap:.5rem}
-  .gift form .pair>*{flex:1;margin-top:0}
-  .gift .err{font:500 .8rem/1.4 var(--sans);color:#ffd2d2}
+  .gift.is-taken{opacity:.45;filter:grayscale(1);transition:opacity .5s var(--ease),filter .5s var(--ease)}
+  .gift .err{font:500 .8rem/1.4 var(--sans);color:#ffd2d2;margin-top:.5rem}
 
   /* ==================== RSVP: a letter in an envelope ==================== */
   .envelope{--eh:calc(var(--u)*56);position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:0;
@@ -731,7 +727,7 @@
   #stage{--maroon:#fdf6ec;--cream:#441427;--cream-70:rgba(68,20,39,.84);--cream-45:rgba(68,20,39,.5);--cream-22:rgba(68,20,39,.42);
     --cream-12:rgba(68,20,39,.14);margin:0 calc(var(--u)*4.5);padding:calc(var(--u)*9) calc(var(--u)*6.5) 0;background:#fdf6ec;color:#441427;
     border-radius:var(--radius) var(--radius) 0 0;box-shadow:0 8px 34px rgba(10,2,6,.36)}
-  #stage .letter-title{font:400 calc(var(--u)*9)/1.2 var(--serif);letter-spacing:.06em;text-indent:.06em;text-align:center}
+  #stage .letter-title{font:400 calc(var(--u)*9)/1.2 var(--serif);letter-spacing:.06em;text-indent:.06em;text-align:center;margin-bottom:calc(var(--u)*7)}
   #stage .letter-due{font:400 .95rem/1.5 var(--sans);text-align:center;margin:.2rem 0 calc(var(--u)*7)}
   #stage .field{margin-bottom:1.5rem}
   #stage label{font:600 .9rem/1.3 var(--sans);letter-spacing:0;text-transform:none;text-indent:0;color:var(--cream);margin-bottom:.35rem}
@@ -977,7 +973,6 @@
 
         <form id="rsvpForm" novalidate>
           <h2 class="letter-title">RSVP</h2>
-          <p class="letter-due">Balas sebelum 31 Mac 2027</p>
           <div class="field">
             <label for="fullname">Nama Penuh</label>
             <input type="text" id="fullname" placeholder="cth. Nur Aisyah Ahmad" autocomplete="name" required>
@@ -1453,26 +1448,19 @@ const HADIAH={
         row.classList.toggle('is-taken',!!taken[g.id]);
         if(taken[g.id]){ const t=mk('span','taken'); t.innerHTML=tick; t.append('Sudah ditempah'); act.append(t); return; }
         const b=mk('button','btn-solid','Tempah Hadiah'); b.type='button';
-        b.addEventListener('click',()=>{
-          act.replaceChildren();
-          const f=mk('form'), inp=mk('input'), pair=mk('div','pair'), ok=mk('button','btn-solid','Sahkan'), no=mk('button','btn-line','Batal'), err=mk('p','err');
-          inp.type='text'; inp.placeholder='Nama anda'; inp.maxLength=80; inp.required=true; inp.autocomplete='name';
-          inp.setAttribute('aria-label','Nama anda untuk tempah '+g.nama);
-          ok.type='submit'; no.type='button'; no.addEventListener('click',draw);
-          pair.append(no,ok); f.append(inp,pair,err); act.append(f); inp.focus();
-          f.addEventListener('submit',async e=>{
-            e.preventDefault(); const n=inp.value.trim(); if(!n){inp.focus();return}
-            ok.disabled=true; ok.textContent='...'; err.textContent='';
-            try{
-              const r=await fetch('/api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:g.id,item:g.nama,n})});
-              const j=await r.json().catch(()=>({}));
-              if(r.status===409){taken[g.id]=true;draw();return}
-              if(!r.ok||!j.ok)throw new Error(j.error||r.status);
-              taken[g.id]=true; draw();
-              const t=act.querySelector('.taken'); t.lastChild.textContent='Ditempah oleh anda. Terima kasih!';
-              const l=shopLink(g); if(l)act.append(l);
-            }catch(x){ ok.disabled=false; ok.textContent='Sahkan'; err.textContent='Maaf, tidak berjaya. Sila cuba lagi.'; }
-          });
+        b.addEventListener('click',async()=>{
+          b.disabled=true; b.textContent='...';
+          try{
+            const r=await fetch('/api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:g.id,item:g.nama})});
+            const j=await r.json().catch(()=>({}));
+            if(r.status!==409&&(!r.ok||!j.ok))throw new Error(j.error||r.status);
+            taken[g.id]=true; draw();
+            if(r.ok){ act.querySelector('.taken').lastChild.textContent='Ditempah. Terima kasih!'; const l=shopLink(g); if(l)act.append(l); }
+          }catch(x){
+            b.disabled=false; b.textContent='Tempah Hadiah';
+            const err=act.querySelector('.err')||act.appendChild(mk('p','err'));
+            err.textContent='Maaf, tidak berjaya. Sila cuba lagi.';
+          }
         });
         act.append(b); const l=shopLink(g); if(l)act.append(l);
       };
@@ -1484,7 +1472,7 @@ const HADIAH={
     if(!hasQR){$('tabKaut').hidden=true;}
     if(!hasQR||!list.length)$('giftTabs').hidden=true;
     const loadTaken=()=>fetch('/api/gift',{cache:'no-store'}).then(r=>r.json()).then(j=>{
-      taken=j.taken||{}; rows.forEach(r=>{ if(!r.querySelector('form'))r.redraw(); });
+      taken=j.taken||{}; rows.forEach(r=>r.redraw());
     }).catch(()=>{});
     /* tabs */
     const tabs=[$('tabKaut'),$('tabList')].filter(t=>!t.hidden);
