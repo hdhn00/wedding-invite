@@ -668,6 +668,51 @@
   .person small{display:block;font:400 .86rem/1.5 var(--sans);color:var(--cream-70);margin-bottom:.7rem}
   .person .btn-solid{padding:.95rem .5rem}
 
+  /* ==================== HADIAH panel ==================== */
+  .tabs{display:flex;gap:4px;padding:4px;margin-bottom:1.4rem;border:1px solid var(--cream-22);border-radius:var(--pill)}
+  .tabs[hidden]{display:none}
+  .tabs button{flex:1;min-height:44px;border:0;border-radius:var(--pill);background:none;color:var(--cream-70);cursor:pointer;
+    font:600 .74rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background .4s var(--ease),color .4s var(--ease)}
+  .tabs button[aria-selected=true]{background:var(--cream);color:var(--maroon)}
+  .tabs button:focus-visible{outline-offset:-3px}
+  .gift-qr{text-align:center}
+  .gift-qr .qr-box{width:min(100%,250px);aspect-ratio:1;margin:0 auto 1rem;padding:12px;border-radius:var(--radius);background:#fff;
+    display:grid;place-items:center;overflow:hidden}
+  .gift-qr .qr-box img{width:100%;height:100%;object-fit:contain;display:block}
+  .gift-qr .qr-miss{color:var(--maroon);font:500 .82rem/1.5 var(--sans);padding:1rem}
+  .gift-qr .qr-label{font:600 .74rem/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--cream-70);margin-bottom:.9rem}
+  .gift-qr .qr-name{font:400 1.2rem/1.3 var(--serif);margin-bottom:.9rem}
+  .copy-row{display:flex;align-items:center;gap:.6rem;padding:.35rem .35rem .35rem 1.1rem;margin:0 0 .8rem;
+    border:1px solid var(--cream-22);border-radius:var(--radius);background:var(--cream-03);text-align:left}
+  .copy-row span{flex:1;min-width:0;font:500 1.02rem/1.35 var(--sans);letter-spacing:.04em;overflow-wrap:anywhere}
+  .copy-row small{display:block;font:500 .72rem/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cream-70)}
+  .copy-row button{flex:none;min-height:44px;padding:0 1rem;border:1px solid var(--cream-45);border-radius:calc(var(--radius) - 4px);
+    background:none;color:var(--cream);cursor:pointer;font:600 .72rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+    transition:background .3s var(--ease)}
+  .copy-row button:active{background:var(--cream-12)}
+  .gift-note{font:400 .86rem/1.6 var(--sans) !important;color:var(--cream-70);text-align:center;margin:1rem 0 0 !important}
+  .gift{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 0;border-top:1px solid var(--cream-12)}
+  .gift:first-child{border-top:0;padding-top:0}
+  .gift .pic{flex:none;width:92px;aspect-ratio:1;border-radius:calc(var(--radius) - 2px);background:#fff;overflow:hidden;
+    display:grid;place-items:center}
+  .gift .pic img{width:100%;height:100%;object-fit:cover;display:block}
+  .gift .pic svg{width:34px;height:34px;fill:none;stroke:var(--maroon);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+  .gift .info{flex:1;min-width:0}
+  .gift b{display:block;font:400 1.06rem/1.35 var(--serif);margin-bottom:.7rem}
+  .gift .btn-solid{width:100%;padding:.85rem .6rem;font-size:.7rem;letter-spacing:.16em}
+  .gift .btn-line{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:.5rem;padding:.7rem .6rem;
+    border:1px solid var(--cream-45);border-radius:var(--radius);color:var(--cream);text-decoration:none;background:none;cursor:pointer;
+    font:600 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+  .gift .taken{display:inline-flex;align-items:center;gap:.45rem;font:600 .72rem/1.4 var(--sans);letter-spacing:.16em;
+    text-transform:uppercase;color:var(--cream-70)}
+  .gift .taken svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .gift.is-taken .pic{opacity:.45}
+  .gift form{display:flex;flex-direction:column;gap:.5rem}
+  .gift form input[type=text]{padding:.75rem .9rem;font-size:1rem}
+  .gift form .pair{display:flex;gap:.5rem}
+  .gift form .pair>*{flex:1;margin-top:0}
+  .gift .err{font:500 .8rem/1.4 var(--sans);color:#ffd2d2}
+
   /* ==================== RSVP: a letter in an envelope ==================== */
   .envelope{--eh:calc(var(--u)*56);position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:0;
     margin:0 calc(var(--u)*-2.4)}
@@ -1279,6 +1324,7 @@ musicBtn.addEventListener('click',async()=>{
 <nav class="bar-nav" id="barNav" aria-label="Pautan pantas">
   <a class="main" href="#rsvp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6v10H3zM3 10l9 6 9-6"/></svg>RSVP</a>
   <button type="button" data-sheet="sheetLokasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.2-6.5-10a6.5 6.5 0 1 1 13 0c0 4.8-6.5 10-6.5 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>Lokasi</button>
+  <button type="button" data-sheet="sheetHadiah" id="barHadiah" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5c-1.5-3.2-5.5-4-5.5-1.6 0 1.6 3 1.6 5.5 1.6Zm0 0c1.5-3.2 5.5-4 5.5-1.6 0 1.6-3 1.6-5.5 1.6Z"/></svg>Hadiah</button>
   <button type="button" data-sheet="sheetHubungi" id="barHubungi" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l1.5 5-2 1.5a12 12 0 0 0 6 6l1.5-2 5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z"/></svg>Hubungi</button>
   <button type="button" id="barMusic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="play"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></g><g class="pause"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></g></svg>Lagu</button>
 </nav>
@@ -1298,6 +1344,15 @@ musicBtn.addEventListener('click',async()=>{
     <a class="btn-solid" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Walimatul%20Urus%20Hadirah%20%26%20Hassan&amp;dates=20270424T030000Z/20270424T080000Z&amp;location=Masjid%20Prima%20Saujana%2C%20No%201%2C%20Jalan%20Prima%20Saujana%202/1%2C%20Taman%20Prima%20Saujana%2C%2043000%20Kajang%2C%20Selangor&amp;details=Jemputan%3A%20https%3A//hadirahhassan.pages.dev">Google</a>
   </div>
 </dialog>
+<dialog class="sheet" id="sheetHadiah" aria-labelledby="tHadiah">
+  <div class="sheet-top"><h2 id="tHadiah">Hadiah</h2><button type="button" class="sheet-x" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="tabs" role="tablist" id="giftTabs">
+    <button type="button" role="tab" id="tabKaut" aria-controls="paneKaut" aria-selected="true">Salam Kaut</button>
+    <button type="button" role="tab" id="tabList" aria-controls="paneList" aria-selected="false" tabindex="-1">Senarai Hadiah</button>
+  </div>
+  <div role="tabpanel" id="paneKaut" aria-labelledby="tabKaut" class="gift-qr"></div>
+  <div role="tabpanel" id="paneList" aria-labelledby="tabList" hidden><div id="giftList"></div></div>
+</dialog>
 <dialog class="sheet" id="sheetHubungi" aria-labelledby="tHubungi">
   <div class="sheet-top"><h2 id="tHubungi">Hubungi</h2><button type="button" class="sheet-x" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="people"></div>
@@ -1313,6 +1368,25 @@ const CONTACTS=[
   { nama:'M. Hafeez Khan', hubungan:'Ayah pengantin perempuan', tel:'60162784894' },
   { nama:'Roshidah binti Khalid', hubungan:'Ibu pengantin perempuan', tel:'60173954370' },
 ];
+/* ====================================================================
+   HADIAH: ubah di sini.
+   qr      : gambar QR dalam folder assets (contoh 'assets/qr-hadiah.png')
+   bank    : padam baris bank jika tidak mahu
+   senarai : setiap hadiah perlukan id unik (huruf kecil, nombor, sengkang),
+             nama, gambar (boleh kosong ''), dan pautan kedai (boleh kosong '')
+   Butang Hadiah muncul sendiri bila ada QR atau senarai.
+   ==================================================================== */
+const HADIAH={
+  qr:'assets/qr-hadiah.png',
+  qrLabel:'DuitNow QR',
+  nama:'Hadirah Khan',
+  nombor:'',
+  bank:{ nama:'AEON Bank', akaun:'9988438784481', pemilik:'' },
+  /* Tab "Senarai Hadiah" muncul sendiri bila ada hadiah di sini. Contoh:
+     { id:'rice-cooker', nama:'Philips Jar Rice Cooker HD3119/60', gambar:'assets/hadiah/rice-cooker.jpg', pautan:'https://shopee.com.my/...' }, */
+  senarai:[
+  ],
+};
 (()=>{
   const $=id=>document.getElementById(id), bar=$('barNav'), music=$('musicBtn');
   /* contacts, built as text so names can never break the page */
@@ -1324,6 +1398,97 @@ const CONTACTS=[
     pair.append(call,wa); row.append(el('b','',c.nama),el('small','',c.hubungan),pair); $('people').append(row);
   });
   $('barHubungi').hidden=!CONTACTS.length;
+  /* hadiah */
+  (()=>{
+    const H=HADIAH, list=H.senarai||[], hasQR=!!(H.qr||H.nombor||H.bank);
+    $('barHadiah').hidden=!(hasQR||list.length);
+    if($('barHadiah').hidden)return;
+    const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+    const copyRow=(value,caption)=>{
+      const row=mk('div','copy-row'), span=mk('span'), btn=mk('button',null,'Salin');
+      if(caption)span.append(mk('small',null,caption));
+      span.append(document.createTextNode(value)); btn.type='button';
+      btn.addEventListener('click',async()=>{
+        const plain=String(value).replace(/\s/g,'');
+        try{await navigator.clipboard.writeText(plain)}catch(e){
+          const t=document.createElement('textarea');t.value=plain;document.body.append(t);t.select();document.execCommand('copy');t.remove();}
+        btn.textContent='Disalin'; setTimeout(()=>btn.textContent='Salin',1800);
+      });
+      row.append(span,btn); return row;
+    };
+    /* tab: salam kaut */
+    const kaut=$('paneKaut');
+    if(H.qr){
+      const box=mk('div','qr-box'), img=new Image();
+      img.alt='Kod QR untuk salam kaut'; img.src=H.qr; img.loading='lazy';
+      img.onerror=()=>box.replaceChildren(mk('p','qr-miss','Gambar QR belum dimuat naik ('+H.qr+')'));
+      box.append(img); kaut.append(box);
+    }
+    if(H.qrLabel)kaut.append(mk('p','qr-label',H.qrLabel));
+    if(H.nama)kaut.append(mk('p','qr-name',H.nama));
+    if(H.nombor)kaut.append(copyRow(H.nombor,null));
+    if(H.bank&&H.bank.akaun)kaut.append(copyRow(H.bank.akaun,[H.bank.nama,H.bank.pemilik].filter(Boolean).join(' · ')));
+    kaut.append(mk('p','gift-note','Terima kasih atas ingatan dan doa anda.'));
+    /* tab: senarai hadiah */
+    const giftIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5c-1.5-3.2-5.5-4-5.5-1.6 0 1.6 3 1.6 5.5 1.6Zm0 0c1.5-3.2 5.5-4 5.5-1.6 0 1.6-3 1.6-5.5 1.6Z"/></svg>';
+    const tick='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    let taken={};
+    const shopLink=g=>{ if(!g.pautan)return null; const a=mk('a','btn-line','Lihat di kedai'); a.href=g.pautan; a.target='_blank'; a.rel='noopener'; return a; };
+    const renderGift=g=>{
+      const row=mk('div','gift'), pic=mk('div','pic'), info=mk('div','info');
+      if(g.gambar){const im=new Image();im.src=g.gambar;im.alt='';im.loading='lazy';im.onerror=()=>pic.innerHTML=giftIcon;pic.append(im);}
+      else pic.innerHTML=giftIcon;
+      info.append(mk('b',null,g.nama));
+      const act=mk('div');
+      const draw=()=>{
+        act.replaceChildren();
+        row.classList.toggle('is-taken',!!taken[g.id]);
+        if(taken[g.id]){ const t=mk('span','taken'); t.innerHTML=tick; t.append('Sudah ditempah'); act.append(t); return; }
+        const b=mk('button','btn-solid','Tempah Hadiah'); b.type='button';
+        b.addEventListener('click',()=>{
+          act.replaceChildren();
+          const f=mk('form'), inp=mk('input'), pair=mk('div','pair'), ok=mk('button','btn-solid','Sahkan'), no=mk('button','btn-line','Batal'), err=mk('p','err');
+          inp.type='text'; inp.placeholder='Nama anda'; inp.maxLength=80; inp.required=true; inp.autocomplete='name';
+          inp.setAttribute('aria-label','Nama anda untuk tempah '+g.nama);
+          ok.type='submit'; no.type='button'; no.addEventListener('click',draw);
+          pair.append(no,ok); f.append(inp,pair,err); act.append(f); inp.focus();
+          f.addEventListener('submit',async e=>{
+            e.preventDefault(); const n=inp.value.trim(); if(!n){inp.focus();return}
+            ok.disabled=true; ok.textContent='...'; err.textContent='';
+            try{
+              const r=await fetch('/api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:g.id,item:g.nama,n})});
+              const j=await r.json().catch(()=>({}));
+              if(r.status===409){taken[g.id]=true;draw();return}
+              if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+              taken[g.id]=true; draw();
+              const t=act.querySelector('.taken'); t.lastChild.textContent='Ditempah oleh anda. Terima kasih!';
+              const l=shopLink(g); if(l)act.append(l);
+            }catch(x){ ok.disabled=false; ok.textContent='Sahkan'; err.textContent='Maaf, tidak berjaya. Sila cuba lagi.'; }
+          });
+        });
+        act.append(b); const l=shopLink(g); if(l)act.append(l);
+      };
+      draw(); info.append(act); row.append(pic,info);
+      row.redraw=draw; return row;
+    };
+    const rows=list.map(renderGift); $('giftList').append(...rows);
+    if(!list.length)$('tabList').hidden=true;
+    if(!hasQR){$('tabKaut').hidden=true;}
+    if(!hasQR||!list.length)$('giftTabs').hidden=true;
+    const loadTaken=()=>fetch('/api/gift',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+      taken=j.taken||{}; rows.forEach(r=>{ if(!r.querySelector('form'))r.redraw(); });
+    }).catch(()=>{});
+    /* tabs */
+    const tabs=[$('tabKaut'),$('tabList')].filter(t=>!t.hidden);
+    const pick=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on;});
+    tabs.forEach((t,i)=>{
+      t.addEventListener('click',()=>pick(t));
+      t.addEventListener('keydown',e=>{ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+        const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length]; pick(n); n.focus(); });
+    });
+    pick(tabs[0]);
+    $('barHadiah').addEventListener('click',()=>{ if(list.length)loadTaken(); });
+  })();
   /* panels */
   document.querySelectorAll('[data-sheet]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.sheet).showModal()));
   document.querySelectorAll('.sheet').forEach(d=>d.addEventListener('click',e=>{
