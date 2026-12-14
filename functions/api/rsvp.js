@@ -70,14 +70,22 @@ export async function onRequestPost({ request, env }) {
     `\nJumlah setakat ini: ${total} RSVP · ${hadirPax} pax hadir · ${tidak} tidak hadir`;
 
   // Telegram: create a bot with @BotFather, then bind TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+  // `tg` reports what happened (never the token) so problems are visible in the response.
+  let tg = { token: !!env.TELEGRAM_BOT_TOKEN, chat: !!env.TELEGRAM_CHAT_ID };
   if (env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID) {
     try {
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      const token = String(env.TELEGRAM_BOT_TOKEN).trim().replace(/^bot/i, "");
+      const chatId = String(env.TELEGRAM_CHAT_ID).trim();
+      const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: summary }),
+        body: JSON.stringify({ chat_id: chatId, text: summary }),
       });
-    } catch (e) { /* never block the RSVP on a notification */ }
+      const j = await r.json().catch(() => ({}));
+      tg.status = r.status;
+      tg.ok = !!j.ok;
+      if (!j.ok) tg.error = j.description || "unknown";
+    } catch (e) { tg.error = String(e && e.message || e); /* never block the RSVP */ }
   }
 
   // Email via Resend (resend.com, free tier): bind RESEND_API_KEY + NOTIFY_EMAIL
@@ -99,5 +107,5 @@ export async function onRequestPost({ request, env }) {
     } catch (e) { /* never block the RSVP on a notification */ }
   }
 
-  return json({ ok: true, entries });
+  return json({ ok: true, entries, tg });
 }
