@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Cormorant:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@400&family=Prata&family=Imperial+Script&family=Amiri:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Cormorant:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@400&family=Prata&family=Imperial+Script&family=Amiri:wght@400&display=swap" rel="stylesheet">
 <style>
   /* ================================================================
      design-taste-frontend-v1 · ACTIVE CONFIGURATION (user override)
@@ -30,7 +30,7 @@
     --maroon:#441427;
     --maroon-deep:#38101f;
     --cream:#fdf6ec;
-    --cream-70:rgba(253,246,236,.7);
+    --cream-70:rgba(253,246,236,.86);
     --cream-45:rgba(253,246,236,.45);
     --cream-22:rgba(253,246,236,.22);
     --cream-12:rgba(253,246,236,.12);
@@ -53,7 +53,7 @@
       var(--maroon);
     color:var(--cream);
     font-family:var(--body);
-    font-weight:400;
+    font-weight:600;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
     line-height:1.8;
@@ -78,7 +78,7 @@
     background:linear-gradient(90deg,transparent,var(--cream-45));}
   .rule::after{background:linear-gradient(90deg,var(--cream-45),transparent)}
 
-  .eyebrow{font-family:var(--sans);font-weight:500;font-size:.92rem;letter-spacing:.5em;text-transform:uppercase;
+  .eyebrow{font-family:var(--sans);font-weight:600;font-size:.92rem;letter-spacing:.5em;text-transform:uppercase;
     color:var(--cream-70);text-indent:.5em}
 
   /* ==================== HERO ==================== */
@@ -94,7 +94,7 @@
     background-repeat:no-repeat,no-repeat}
 
   .crest{margin:clamp(1rem,3vh,2.5rem) 0 clamp(2.6rem,7vh,4.5rem)}
-  .jawi{font-family:"Amiri",serif;font-size:2.2rem;color:var(--cream);line-height:1.6;margin-bottom:1.1rem}
+  .jawi{font-family:"Amiri",serif;font-size:2.2rem;color:var(--cream);line-height:1.6;margin-bottom:1.1rem;font-weight:400}
   .walimah{font-family:var(--serif);font-weight:500;font-size:1.15rem;letter-spacing:.32em;
     text-indent:.32em;color:var(--cream)}
 
@@ -108,9 +108,9 @@
   .names-wrap .names{position:relative;z-index:1}
   .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
 
-  .names{font-family:var(--display);font-weight:500;font-size:clamp(2.7rem,9vw,4.8rem);line-height:1.16;
+  .names{font-family:var(--display);font-weight:600;font-size:clamp(2.7rem,9vw,4.8rem);line-height:1.16;
     letter-spacing:.3em;text-indent:.3em;margin:0;text-transform:uppercase}
-  .names .amp{display:block;font-family:var(--body);font-weight:500;font-size:clamp(1.4rem,4vw,1.9rem);
+  .names .amp{display:block;font-family:var(--body);font-weight:600;font-size:clamp(1.4rem,4vw,1.9rem);
     text-transform:none;letter-spacing:0;text-indent:0;line-height:1;
     margin:.7rem 0 .5rem;color:var(--cream)}
 
@@ -119,14 +119,14 @@
   /* symmetrical date grid */
   .date-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.7rem;
     margin:clamp(2.8rem,6vh,4rem) 0 2.4rem;width:100%;max-width:560px}
-  .date-grid .side{font-family:var(--sans);font-size:.88rem;font-weight:600;letter-spacing:.38em;text-transform:uppercase;
+  .date-grid .side{font-family:var(--sans);font-size:.88rem;font-weight:700;letter-spacing:.38em;text-transform:uppercase;
     color:var(--cream);text-indent:.38em;padding:1.7rem 0}
   .date-grid .mid{border-left:1px solid var(--cream-22);border-right:1px solid var(--cream-22);
     padding:0 clamp(1.2rem,4vw,2.2rem)}
-  .date-grid .mid{font-family:var(--serif);line-height:1}
+  .date-grid .mid{font-family:var(--serif);line-height:1;font-weight:400}
   .date-grid{gap:clamp(1.2rem,4vw,2rem)}
   .date-grid .mid b{display:block;font-size:4.8rem;font-weight:400}
-  .date-grid .mid span{display:block;font-family:var(--sans);font-size:.82rem;font-weight:600;letter-spacing:.42em;text-indent:.42em;
+  .date-grid .mid span{display:block;font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.42em;text-indent:.42em;
     text-transform:uppercase;color:var(--cream)}
   .date-grid .mid .month{margin-bottom:.85rem}
   .date-grid .mid .year{margin-top:.85rem}
@@ -150,11 +150,11 @@
   .salam .greeting-rule{width:64px;height:1px;margin:1.6rem auto 0;
     background:linear-gradient(90deg,transparent,var(--cream-45),transparent)}
   .greeting{font-family:var(--serif);font-size:1.08rem;letter-spacing:.3em;text-indent:.3em;
-    text-transform:uppercase;color:var(--cream);line-height:2.1}
+    text-transform:uppercase;color:var(--cream);line-height:2.1;font-weight:400}
   .hosts{font-family:var(--serif);font-size:clamp(1.3rem,4vw,1.65rem);letter-spacing:.14em;
-    text-indent:.14em;text-transform:uppercase;line-height:1.9;margin-top:1.9rem}
+    text-indent:.14em;text-transform:uppercase;line-height:1.9;margin-top:1.9rem;font-weight:400}
   .hosts .amp-sm{display:block;font-family:var(--script);font-size:1.9rem;line-height:.8;
-    text-transform:none;letter-spacing:0;text-indent:0;color:var(--cream-70)}
+    text-transform:none;letter-spacing:0;text-indent:0;color:var(--cream-70);font-weight:400}
   .persila{font-size:1.14rem;font-style:italic;color:var(--cream-70);max-width:44ch;
     line-height:1.85;margin-top:1.3rem}
   .persila b{font-style:normal;font-weight:600;color:var(--cream);letter-spacing:.06em}
@@ -162,14 +162,14 @@
   .couple h3{font-family:var(--script);font-weight:400;font-size:clamp(2.5rem,7.5vw,3.4rem);
     letter-spacing:0;text-indent:0;text-transform:none;line-height:1.15;color:var(--cream)}
   .couple .with{font-family:var(--body);font-style:italic;font-size:1.08rem;
-    color:var(--cream-70);margin:1rem 0;letter-spacing:.06em}
+    color:var(--cream-70);margin:1rem 0;letter-spacing:.06em;font-weight:600}
   .logistics{width:100%;max-width:480px;margin-top:2.4rem;display:grid;grid-template-columns:1fr 1fr;
     gap:1.6rem 0;padding-top:2.1rem;border-top:1px solid var(--cream-12)}
   .logistics .half:first-child{border-right:1px solid var(--cream-12)}
   .logistics .full{grid-column:1/-1;padding-top:1.6rem;border-top:1px solid var(--cream-12)}
   .logistics b{display:block;font-family:var(--sans);font-weight:700;font-size:.85rem;
     letter-spacing:.4em;text-indent:.4em;text-transform:uppercase;color:var(--cream);margin-bottom:.45rem}
-  .logistics span{font-family:var(--body);font-size:1.22rem;color:var(--cream-70)}
+  .logistics span{font-family:var(--body);font-size:1.22rem;color:var(--cream-70);font-weight:600}
   .logistics .place{font-size:1.18rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream)}
   .logistics small{display:block;font-size:1.02rem;font-style:italic;color:var(--cream-70);
     margin-top:.35rem;line-height:1.7}
@@ -178,7 +178,7 @@
     padding:1rem 1.4rem;border-radius:var(--radius);text-decoration:none;
     background:var(--cream);color:var(--maroon);
     border:1px solid rgba(68,20,39,.15);
-    font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.3em;text-indent:0;
+    font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.3em;text-indent:0;
     text-transform:uppercase;line-height:1;
     transition:transform .6s var(--ease),background .6s var(--ease)}
   .btn-solid svg{flex:none;width:17px;height:17px;transform:translateY(-1px)}
@@ -212,11 +212,11 @@
     font-variant-numeric:tabular-nums}
   .count b.flip{animation:numflip .5s var(--ease)}
   @keyframes numflip{0%{opacity:.25;transform:translateY(-6px)}100%{opacity:1;transform:none}}
-  .count span{display:block;font-family:var(--sans);font-weight:600;margin-top:.9rem;
+  .count span{display:block;font-family:var(--sans);font-weight:700;margin-top:.9rem;
     font-size:.72rem;letter-spacing:.32em;text-indent:.32em;
     text-transform:uppercase;color:var(--cream-70)}
   .count-caption{font-family:var(--script);font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.2;
-    color:var(--cream-70);margin-top:2.2rem}
+    color:var(--cream-70);margin-top:2.2rem;font-weight:400}
 
   /* ==================== ATUR CARA (cream card + floral corners) ==================== */
   .acard{position:relative;background:var(--cream);color:var(--maroon);
@@ -230,7 +230,7 @@
   .a-item .a-label{display:block;font-family:var(--sans);font-weight:700;font-size:1rem;
     letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:var(--maroon)}
   .a-item .a-time{display:block;margin-top:.45rem;font-family:var(--body);font-style:italic;
-    font-weight:500;font-size:1.18rem;letter-spacing:.04em;text-indent:0;
+    font-weight:600;font-size:1.18rem;letter-spacing:.04em;text-indent:0;
     text-transform:none;color:rgba(68,20,39,.82)}
   .fl{position:absolute;pointer-events:none;user-select:none}
   .fl-top{top:-72px;left:-78px;width:min(46%,250px)}
@@ -250,8 +250,8 @@
   .rsvp-head .big{font-family:var(--serif);font-weight:400;font-size:clamp(4.2rem,17vw,7rem);
     letter-spacing:.1em;text-indent:.1em;line-height:1;color:var(--cream)}
   .rsvp-intro{max-width:46ch;margin:0 auto;text-align:center;font-family:var(--sans);
-    font-size:.98rem;font-weight:400;color:var(--cream-70);line-height:1.9}
-  .rsvp-deadline{text-align:center;font-family:var(--sans);font-weight:600;font-size:.84rem;
+    font-size:.98rem;font-weight:500;color:var(--cream-70);line-height:1.9}
+  .rsvp-deadline{text-align:center;font-family:var(--sans);font-weight:700;font-size:.84rem;
     letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--cream);
     margin:1.4rem 0 2.2rem}
   .rsvp-narrow{max-width:560px;margin:0 auto;position:relative;
@@ -270,19 +270,19 @@
   .wish p{font-style:italic;color:var(--cream-70);font-size:1.1rem;line-height:1.75}
   .wish.mine{border-left:2px solid var(--cream-45);padding-left:1rem}
   .field{margin-bottom:2rem}
-  label{display:block;font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;
+  label{display:block;font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.34em;text-transform:uppercase;
     color:var(--cream-70);margin-bottom:.6rem;text-indent:.05em}
   input[type=text],textarea{width:100%;background:rgba(253,246,236,.05);
     border:1px solid var(--cream-22);border-radius:var(--radius);
     padding:.9rem 1.1rem;color:var(--cream);font-family:var(--sans);
     font-size:1.06rem;outline:none;resize:vertical;
-    transition:border-color .6s var(--ease),background .6s var(--ease)}
+    transition:border-color .6s var(--ease),background .6s var(--ease);font-weight:500}
   input::placeholder,textarea::placeholder{color:rgba(253,246,236,.6);font-style:italic}
   .select-wrap{position:relative}
   .select-wrap select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--cream-22);
     border-radius:0;padding:.7rem 1.6rem .7rem .1rem;color:var(--cream);
     font-family:var(--sans);font-size:.98rem;outline:none;cursor:pointer;
-    -webkit-appearance:none;appearance:none;transition:border-color .6s var(--ease)}
+    -webkit-appearance:none;appearance:none;transition:border-color .6s var(--ease);font-weight:500}
   .select-wrap select:focus{border-bottom-color:var(--cream)}
   .select-wrap select option{background:var(--maroon);color:var(--cream)}
   .select-wrap svg{position:absolute;right:.15rem;top:50%;transform:translateY(-50%);
@@ -297,7 +297,7 @@
     background:rgba(253,246,236,.05);
     border:1px solid var(--cream-22);border-radius:var(--radius);cursor:pointer;
     padding:.9rem 3.1rem .9rem 1.1rem;color:var(--cream);font-family:var(--sans);font-size:1.06rem;
-    outline:none;transition:border-color .6s var(--ease),background .6s var(--ease)}
+    outline:none;transition:border-color .6s var(--ease),background .6s var(--ease);font-weight:500}
   .selectwrap select:focus{border-color:var(--cream-70);background:rgba(253,246,236,.09)}
   .selectwrap select option{color:var(--maroon);background:var(--cream)}
   .selectwrap .chev{position:absolute;right:.55rem;top:50%;transform:translateY(-50%);
@@ -317,13 +317,13 @@
   .toggle.no .thumb{transform:translateX(100%)}
   .toggle button{position:relative;z-index:1;background:none;border:0;padding:.95rem 0;cursor:pointer;
     font-family:var(--sans);font-size:.82rem;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;
-    color:var(--cream-70);transition:color .45s var(--ease)}
+    color:var(--cream-70);transition:color .45s var(--ease);font-weight:500}
   .toggle button.active{color:var(--maroon);font-weight:600}
 
   .submit{width:100%;display:flex;align-items:center;justify-content:center;gap:.7rem;
     margin-top:2.4rem;border-radius:var(--radius);border:1px solid rgba(68,20,39,.15);cursor:pointer;
     padding:1.05rem 1.5rem;background:var(--cream);color:var(--maroon);
-    font-family:var(--sans);font-size:.88rem;letter-spacing:.28em;text-indent:0;text-transform:uppercase;font-weight:600;line-height:1;
+    font-family:var(--sans);font-size:.88rem;letter-spacing:.28em;text-indent:0;text-transform:uppercase;font-weight:700;line-height:1;
     min-height:56px;transition:transform .6s var(--ease),background .6s var(--ease),opacity .4s var(--ease)}
   .submit:hover{transform:translateY(-1px);background:#fffdf8}
   .submit:active{transform:scale(.98)}
@@ -345,26 +345,26 @@
   .rsvp-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.6rem}
   .rsvp-stats div{text-align:center;padding:0 .4rem}
   .rsvp-stats b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1}
-  .rsvp-stats span{display:block;margin-top:.45rem;font-family:var(--sans);font-weight:600;
+  .rsvp-stats span{display:block;margin-top:.45rem;font-family:var(--sans);font-weight:700;
     font-size:.7rem;letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:var(--cream-70)}
-  .wish-count{display:block;margin-top:.7rem;font-family:var(--sans);font-weight:600;
+  .wish-count{display:block;margin-top:.7rem;font-family:var(--sans);font-weight:700;
     font-size:.62rem;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
     color:var(--cream-45)}
   .board-empty{text-align:center;font-family:var(--body);font-style:italic;font-size:1.08rem;
-    color:var(--cream-70);padding:1.8rem 0}
+    color:var(--cream-70);padding:1.8rem 0;font-weight:600}
   #wishTotal{color:var(--cream-70);letter-spacing:.18em;text-transform:none}
   .board-note{text-align:center;font-family:var(--sans);font-size:.82rem;color:var(--cream-70);
-    margin-top:1rem}
+    margin-top:1rem;font-weight:500}
 
   /* ---------- footer ---------- */
   footer{text-align:center;padding:.5rem 1.5rem 2.8rem;position:relative;z-index:1}
-  footer .script-sign{font-family:var(--script);font-size:clamp(2.6rem,7vw,3.4rem);line-height:1.1;color:var(--cream);margin-top:2rem}
-    .foot-caps{font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.34em;
+  footer .script-sign{font-family:var(--script);font-size:clamp(2.6rem,7vw,3.4rem);line-height:1.1;color:var(--cream);margin-top:2rem;font-weight:400}
+    .foot-caps{font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.34em;
     text-indent:.34em;text-transform:uppercase;color:var(--cream-70);margin-top:1.6rem}
   .foot-caps em{font-style:normal;color:var(--cream-70)}
   .foot-caps span{color:var(--cream-70);margin:0 .3em}
   .foot-note{font-family:var(--body);font-style:italic;font-size:1.05rem;color:var(--cream-70);
-    margin-top:1.1rem;letter-spacing:.03em}
+    margin-top:1.1rem;letter-spacing:.03em;font-weight:600}
 
   @media (max-width:600px){
     .rsvp-stats span{font-size:.56rem;letter-spacing:.14em;text-indent:.14em}
@@ -404,7 +404,7 @@
     to{opacity:1;transform:none;filter:none}}
   @keyframes crestIn{from{opacity:0;transform:scale(.92);filter:blur(8px)}
     to{opacity:1;transform:none;filter:none}}
-  .splash .s-date{font-family:var(--sans);font-weight:600;font-size:.82rem;letter-spacing:.34em;
+  .splash .s-date{font-family:var(--sans);font-weight:700;font-size:.82rem;letter-spacing:.34em;
     text-indent:.34em;text-transform:uppercase;color:var(--cream-70);margin-bottom:2.6rem}
   .splash .btn-solid{width:auto;min-width:230px}
 
@@ -465,7 +465,7 @@
   /* date: 1) the day number  2) weekday and time  3) month and year */
   .date-grid{gap:0;max-width:calc(var(--u)*88);
     margin:clamp(1.2rem,3.5svh,2.4rem) 0 clamp(1rem,2.5svh,1.8rem)}
-  .date-grid .side{padding:0;font-family:var(--body);font-weight:600;font-variant-numeric:lining-nums;font-size:max(1.15rem,calc(var(--u)*5.6));
+  .date-grid .side{padding:0;font-family:var(--body);font-weight:700;font-variant-numeric:lining-nums;font-size:max(1.15rem,calc(var(--u)*5.6));
     letter-spacing:.03em;text-indent:0;text-transform:none;line-height:1.2}
   .date-grid .mid{padding:0 calc(var(--u)*5.5)}
   .date-grid .mid b{font-size:calc(var(--u)*16.5);line-height:1}
@@ -541,7 +541,7 @@
   .count{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:calc(var(--u)*6)}
   .count .unit{min-width:0}
   .count .unit+.unit{border-left:1px solid var(--cream-22)}
-  .count b{font-family:var(--body);font-weight:500;font-size:calc(var(--u)*8.4);line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
+  .count b{font-family:var(--body);font-weight:600;font-size:calc(var(--u)*8.4);line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
   .count .unit>span{font:500 .8rem/1.4 var(--sans);letter-spacing:0;text-indent:0;text-transform:none;color:var(--cream-70);margin-top:.25rem}
 
   /* atur cara: the invitation arch's pair, with a timeline of small arches */
