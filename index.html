@@ -1320,6 +1320,23 @@ document.getElementById('openBtn').addEventListener('click',()=>{
   playMusic();
 });
 
+/* start the music on the guest's first touch on the cover (phones need one touch before any sound) */
+const FIRST=['pointerup','touchend','click','keydown'];
+const startOnTouch=async e=>{
+  if(playing||!bgm.dataset.src)return;
+  if(e&&e.target&&e.target.closest&&e.target.closest('#musicBtn,#barMusic'))return;
+  if(!bgm.src)bgm.src=bgm.dataset.src;
+  bgm.volume=.55;
+  try{ await bgm.play(); }catch(x){ return; } /* not allowed yet: try again on the next touch */
+  FIRST.forEach(t=>document.removeEventListener(t,startOnTouch,true));
+  if(playing)return;
+  playing=true;
+  musicBtn.classList.add('on');
+  musicBtn.setAttribute('aria-pressed','true');
+  musicBtn.setAttribute('aria-label','Hentikan muzik');
+};
+FIRST.forEach(t=>document.addEventListener(t,startOnTouch,true));
+
 musicBtn.addEventListener('click',async()=>{
   playing=!playing;
   musicBtn.classList.toggle('on',playing);
