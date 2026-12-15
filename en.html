@@ -1262,6 +1262,15 @@ function stopMusic(){
   try{bgm.pause()}catch(e){}
   if(amb)amb.stop();
 }
+/* pause when the guest leaves the browser (other app, lock screen, close tab); resume when they come back */
+let pausedByHide=false;
+const pauseOnLeave=()=>{ if(playing&&!pausedByHide){ pausedByHide=true; stopMusic(); } };
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){ pauseOnLeave(); return; }
+  if(pausedByHide){ pausedByHide=false;
+    if(playing){ if(bgm.src) bgm.play().catch(()=>{}); else playMusic(); } }
+});
+window.addEventListener('pagehide',pauseOnLeave);
 const splash=document.getElementById('splash');
 /* reuse the hero monogram asset in the splash without duplicating its bytes */
 try{
